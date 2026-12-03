@@ -1,0 +1,9 @@
+{
+  "name": "Study Dashboard",
+  "short_name": "Dashboard",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#060a15",
+  "theme_color": "#060a15",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
