@@ -14,8 +14,12 @@ const MORNING = ["07:30", "12:00"]; // send the overview once, at the first run 
 const EVENING = [19, 23];
 const FINAL_CALL_HOURS = 3;
 
-if (!SUPABASE_URL || !SUPABASE_SERVICE_KEY || (!DISCORD_WEBHOOK_URL && !DRY_RUN)) {
-  console.error("Missing SUPABASE_URL, SUPABASE_SERVICE_KEY or DISCORD_WEBHOOK_URL secrets.");
+if (!DISCORD_WEBHOOK_URL && !DRY_RUN) {
+  console.log("No DISCORD_WEBHOOK_URL secret set: Discord reminders are off (that's fine, they're optional).");
+  process.exit(0);
+}
+if (!SUPABASE_URL || !SUPABASE_SERVICE_KEY) {
+  console.error("Missing SUPABASE_URL or SUPABASE_SERVICE_KEY secrets (see docs/discord-reminders.md, step 2).");
   process.exit(1);
 }
 

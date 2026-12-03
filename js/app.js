@@ -179,8 +179,8 @@ function banners() {
   let b = "";
   if (S.store.mode === "demo") b += `<div class="banner">✨ Demo mode: your data is saved in this browser only. Connect Supabase (see the setup guide) to sync with your phone.
     <button class="btn btn-ghost btn-sm" data-action="reset-demo">Reset demo data</button></div>`;
-  if (S.store.missing) b += `<div class="banner">🛠️ Almost there: run <b>supabase/002_v2.sql</b> in the Supabase SQL Editor to switch on the exam planner and the Canvas tab.</div>`;
-  else if (S.store.noChapters) b += `<div class="banner">🛠️ Almost there: run <b>supabase/003_chapters.sql</b> in the Supabase SQL Editor to switch on chapters.</div>`;
+  if (S.store.missing) b += `<div class="banner">🛠️ Almost there: run <b>supabase/setup.sql</b> again in the Supabase SQL Editor (it's safe to rerun) to switch on the exam planner and the Canvas tab.</div>`;
+  else if (S.store.noChapters) b += `<div class="banner">🛠️ Almost there: run <b>supabase/setup.sql</b> again in the Supabase SQL Editor (it's safe to rerun) to switch on chapters.</div>`;
   return b;
 }
 
@@ -696,7 +696,7 @@ function viewCanvas() {
   const none = !S.canvas.length;
   return `<div class="page-head"><div><h1>New on Canvas</h1><p>New assignments from your Canvas calendar. Checked every hour; nothing is added to your deadlines unless you choose to.</p></div>
       ${fresh.length ? `<div class="actions"><button class="btn btn-ghost" data-action="cv-all-seen">${ic("check", 14)} Mark all as seen</button></div>` : ""}</div>
-    ${none ? `<div class="card"><div class="empty">Nothing from Canvas yet.<br><br>The sync runs every hour once the <b>CANVAS_ICS_URL</b> secret is set on GitHub and <b>002_v2.sql</b> has been run in Supabase.<br>The first sync just reads what's already there; from then on, new assignments show up here.</div></div>` : `
+    ${none ? `<div class="card"><div class="empty">Nothing from Canvas yet.<br><br>This tab is optional and only works if your school uses Canvas.<br>To switch it on, follow <b>docs/canvas.md</b> on the GitHub page of your dashboard.<br>The first sync just reads what's already there; from then on, new assignments show up here.</div></div>` : `
     <div class="card" style="margin-bottom:18px"><div class="card-head"><h2>New ${fresh.length ? `<span class="chip chip-new" style="margin-left:6px">${fresh.length}</span>` : ""}</h2></div>
       <div class="list">${fresh.length ? fresh.map((c) => cvRow(c, true)).join("") : `<div class="empty">You're all caught up ✨</div>`}</div></div>
     <div class="card"><div class="card-head"><h2>Upcoming on Canvas <span class="sub">${upcoming.length}</span></h2></div>
@@ -782,7 +782,7 @@ function viewSettings() {
           <button type="button" data-action="set-theme" data-t="dark" class="${theme() === "dark" ? "active" : ""}">🌙 Dark</button></div>
         <p class="hint" style="margin:10px 0 0">Saved per device.</p></section>
       <section class="card"><div class="card-head"><h2>Discord reminders</h2></div>
-        <p class="hint" style="margin:-6px 0 0;line-height:1.6">Reminders are sent by the hourly job on GitHub: a morning overview at 07:30, a heads-up at 19:30 for everything due tomorrow, and a ping about 3 hours before each deadline. Setup is in the tutorial (steps 6–8) on the GitHub page of this dashboard.</p></section>
+        <p class="hint" style="margin:-6px 0 0;line-height:1.6">Optional: get a morning overview at 07:30, a heads-up at 19:30 for everything due tomorrow, and a ping about 3 hours before each deadline, straight to your phone through Discord. To set it up, follow <b>docs/discord-reminders.md</b> on the GitHub page of your dashboard.</p></section>
       ${S.store.mode === "cloud" ? `<section class="card"><div class="card-head"><h2>Account</h2></div><button class="btn btn-ghost" data-action="logout">${ic("logout", 14)} Sign out</button></section>` : ""}
     </div>`;
 }
