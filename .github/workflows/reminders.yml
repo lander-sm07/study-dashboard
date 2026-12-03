@@ -18,6 +18,8 @@ concurrency:
 
 jobs:
   remind:
+    # The original template has no secrets, so it skips itself. Your own copy runs normally.
+    if: github.repository != 'lander-sm07/study-dashboard'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
